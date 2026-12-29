@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>RCS Pesawat Komersial, Kelompok 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONT*/
+/*FOTO*/
+/*CSS*/
+</style></head><body>
+<div id="relief"></div>
+<canvas id="gl" aria-label="Model 3D pesawat dan pola RCS. Seret untuk memutar, gulir untuk memperbesar."></canvas>
+<div id="lab" aria-hidden="true"></div>
+
+<section class="s sampul" data-n="Pembuka">
+ <div class="kiri"><h1>Dari arah mana<br>pesawat paling mudah<br>terlihat radar?</h1>
+ <p class="lead">Analisis <em>radar cross section</em> (RCS) monostatik empat model pesawat komersial pada 5 GHz dan 10 GHz, disimulasikan dengan ANSYS HFSS SBR+</p>
+ <p class="src">Kelompok 1<br>Tugas Besar Sistem Radar, Navigasi, dan <em>Remote Sensing</em><br>Universitas Telkom Jakarta, 2026</p></div>
+</section>
+
+<section class="s tim" data-n="Tim">
+ <h2>Empat orang, satu pesawat untuk tiap orang</h2>
+ <div id="tim"></div>
+</section>
+
+<section class="s" data-n="Pendahuluan">
+ <div class="kiri"><h2>Satu pesawat tidak punya satu nilai RCS</h2>
+ <p>RCS adalah luas setara yang menyatakan seberapa kuat sebuah sasaran memantulkan gelombang kembali ke radar. Pada model Boeing 787 di 5 GHz, nilainya bergerak dari <b>−8,15</b> sampai <b>56,58 dBsm</b> hanya karena arah radarnya berubah.</p>
+ <h3>Yang kami cari</h3>
+ <ul class="tanya"><li>Bagaimana pola RCS keempat model dari 0° sampai 360°?</li><li>Arah mana yang paling kuat, dan apa dampaknya pada jarak deteksi?</li><li>Apa yang berubah ketika frekuensi naik dari 5 GHz ke 10 GHz?</li><li>Seberapa besar pengaruh bahan besi dan platinum?</li><li>Sejauh mana hasil keempat model boleh dibandingkan?</li></ul>
+ <p class="src">Laporan, bagian Pendahuluan dan Tabel 4</p></div>
+</section>
+
+<section class="s" data-n="RCS dan jarak deteksi">
+ <div class="kiri"><h2>RCS naik 16 kali lipat, jarak deteksi baru dua kali</h2>
+ <p>Jarak deteksi mengikuti akar pangkat empat RCS. Selisih 3 dB hanya mengubah jarak 19%, tetapi selisih 29 dB antara sisi samping dan hidung Boeing 787 mengubahnya 5,3 kali.</p>
+ <p class="eq">R<sub>maks</sub> = [ P<sub>t</sub> G² λ² σ / ( (4π)³ P<sub>min</sub> ) ]<sup>1/4</sup></p>
+ <div class="ctl"><label for="ds">Perubahan RCS <output id="dsO"></output></label><input type="range" id="ds" min="-12" max="30" step="0.5" value="0"></div>
+ <dl class="stat dua"><div><dt>RCS menjadi</dt><dd id="kaliR"></dd></div><div><dt>Jarak deteksi menjadi</dt><dd id="kaliJ"></dd></div></dl>
+ <p id="det"></p>
+ <p class="src">Laporan, persamaan (3). Jarak ditampilkan relatif terhadap jarak semula.</p></div>
+</section>
+
+<section class="s" data-n="Pantulan dari badan pesawat">
+ <div class="kiri"><h2>Makin panjang badan pesawat, makin sempit puncaknya</h2>
+ <p>Dari samping, badan pesawat mirip silinder. Semua titik di sepanjang badannya memantul serempak hanya ketika radar tepat tegak lurus. Sedikit saja bergeser, pantulan itu saling melemahkan.</p>
+ <div class="ctl"><div id="cylP"></div><div id="cylF"></div></div>
+ <dl class="stat"><div><dt>Lebar puncak</dt><dd id="cW"></dd></div><div><dt>Panjang L/λ</dt><dd id="cL"></dd></div><div><dt>Puncak, dBsm</dt><dd id="cS"></dd></div></dl>
+ <p>Bila frekuensi digandakan, puncak silinder naik <b>3,01 dB</b> dan puncak pelat datar naik <b>6,02 dB</b>. Dua angka ini menjadi patokan saat membaca hasil simulasi.</p>
+ <p class="src">Laporan, persamaan (4) dan (5), Tabel 2. Pola dihitung langsung dari rumus dengan jari-jari 0,042 L.</p></div>
+</section>
+
+<section class="s" data-n="Metode SBR+">
+ <div class="kiri"><h2>SBR+ bekerja seperti melempar ribuan bola ke badan pesawat</h2>
+ <ol class="langkah"><li><b>Tembakkan sinar.</b> Sinar rapat dikirim dari arah radar, 4 sinar per panjang gelombang.</li><li><b>Lacak pantulannya.</b> Setiap sinar diikuti sampai 5 kali memantul.</li><li><b>Jumlahkan yang kembali.</b> Medan pantul dihitung dengan optika fisis, lalu dijumlahkan menjadi RCS.</li></ol>
+ <div class="ctl"><label for="ra">Arah radar <output id="raO"></output></label><input type="range" id="ra" min="0" max="359" step="1" value="0"><label for="rb">Batas pantulan <output id="rbO"></output></label><input type="range" id="rb" min="1" max="5" step="1" value="5"></div>
+ <dl class="stat dua"><div><dt>Sinar mengenai pesawat</dt><dd id="rHit"></dd></div><div><dt>Kembali ke arah radar</dt><dd id="rRet"></dd></div></dl>
+ <p class="src">Laporan, Tabel 3. Simulasi HFSS memakai 361 sudut dengan langkah 1° dan θ = 90°. Jumlah sinar di sini berlaku untuk model ilustrasi, dihitung dalam ±10°.</p></div>
+</section>
+
+<section class="s ukuran" data-n="Objek simulasi">
+ <header><h2>Model terbesar 431 kali lebih panjang daripada yang terkecil</h2><div><p>SBR+ menuntut objek yang besar terhadap panjang gelombang, sekitar 5 λ atau lebih. Tiga model memenuhinya. Model AIRBUSIN tidak, sehingga hasilnya perlu dibaca lebih hati-hati.</p><div id="flS"></div></div></header>
+ <div id="ukur"></div>
+ <table><tr><th></th><th>Boeing 787</th><th>Boeing 777-300ER</th><th>Airbus A320neo</th><th>Model AIRBUSIN</th></tr>
+ <tr><td>Panjang model</td><td>30,61 m</td><td>1,03 m</td><td>4,47 m</td><td>7,10 cm</td></tr>
+ <tr><td>L/λ pada 5 GHz</td><td>510,52</td><td>17,12</td><td>74,55</td><td class="warn">1,18</td></tr>
+ <tr><td>L/λ pada 10 GHz</td><td>1.021,04</td><td>34,25</td><td>149,10</td><td class="warn">2,37</td></tr>
+ <tr><td>Bahan</td><td>PEC</td><td>PEC</td><td>99C Sn-0.7Cu</td><td>Besi dan platinum</td></tr></table>
+ <p class="src">Laporan, Tabel 1 dan Tabel 2. PEC adalah penghantar ideal. Siluet bersifat ilustratif, bukan berkas CAD. Persentase dihitung terhadap panjang model Boeing 787.</p>
+</section>
+
+<div id="res"></div>
+
+<section class="s banding" data-n="Perbandingan model">
+ <header><h2 id="cmpH">Beda RCS antarmodel sebagian besar soal ukuran</h2><p id="cmpT"></p><div id="cmpS"></div></header>
+ <div class="grafik"><p id="cmpK"></p><div class="bidang"><div id="cmpA"></div><div id="cmpB"></div></div><p id="cmpU"></p></div>
+ <p class="note">Karena skala dan bahannya berbeda, hasil ini tidak menunjukkan pesawat mana yang paling mudah dideteksi.</p>
+ <p class="src" id="cmpR"></p>
+</section>
+
+<section class="s" data-n="Arah dan jarak deteksi">
+ <div class="kiri"><h2>Samping Boeing 787 terdeteksi 5,3 kali lebih jauh daripada hidungnya</h2>
+ <p>Bentuk 3D ini adalah jangkauan radar ke setiap arah. Angka di tabel membandingkan jangkauan dari samping dengan jangkauan terbaik dari hidung atau ekor pada model yang sama. Pilih angkanya untuk melihat bentuknya.</p>
+ <table id="dtT"></table>
+ <p id="dtD"></p>
+ <p class="src">Laporan, Tabel 12 dan Tabel 13</p></div>
+</section>
+
+<section class="s sampul tutup" data-n="Kesimpulan">
+ <div class="kiri"><h1>Dari samping</h1>
+ <p class="lead">Itulah arah yang paling mudah terlihat radar pada keempat model.</p>
+ <dl class="simpul"><div><dt>Arah</dt><dd>Pada 5 GHz, jangkauan radar dari samping <b>1,81 sampai 5,30 kali</b> jangkauan dari hidung atau ekor.</dd></div><div><dt>Frekuensi</dt><dd>Pada 10 GHz, puncak naik <b>0,16 sampai 4,88 dB</b>. Rata-rata daya A320neo justru turun 0,66 dB.</dd></div><div><dt>Bahan</dt><dd>Besi dan platinum hanya berbeda <b>0,37 dB</b> pada rata-rata daya model AIRBUSIN.</dd></div><div><dt>Batas</dt><dd>Skala dan bahan belum seragam, langkah 1° terlalu kasar untuk puncak tersempit, dan hasil belum diuji dengan pengukuran.</dd></div></dl></div>
+</section>
+
+<section class="s sampul akhir" data-n="Penutup">
+ <div class="kiri"><h1>Terima kasih</h1>
+ <p class="lead">Silakan bertanya. Pilih nama untuk kembali ke hasil pesawat yang ditelitinya.</p>
+ <div class="tanyaku" id="tanyaku"></div>
+ <p class="src">Kelompok 1, Universitas Telkom Jakarta</p></div>
+ <div class="regu" id="regu" aria-hidden="true"></div>
+</section>
+
+<div id="legend" class="off" aria-hidden="true"></div>
+<div id="sweep" class="off"><header><div id="dF"></div><output id="now"></output><output id="ang"></output><span class="hint">Garis abu-abu adalah pembanding</span></header><canvas id="plot" role="slider" tabindex="0" aria-label="Sudut azimut" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas></div>
+
+<nav id="dock" aria-label="Kendali presentasi">
+ <span class="ib"><button id="prev" aria-label="Slide sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><span class="tip" aria-hidden="true">Slide sebelumnya <kbd>←</kbd></span></span>
+ <button id="where" aria-expanded="false" aria-controls="list"><span id="wN"></span><span id="wI"></span></button>
+ <span class="ib"><button id="next" aria-label="Slide berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button><span class="tip" aria-hidden="true">Slide berikutnya <kbd>→</kbd></span></span>
+ <span class="ib" id="playW"><button id="play" aria-label="Putar sapuan"></button><span class="tip" aria-hidden="true"><span id="playT">Putar sapuan</span> <kbd>P</kbd></span></span>
+ <span class="ib" id="fullW"><button id="full" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500h-4v4M15.500 4.500h4v4M8.500 19.500h-4v-4M15.500 19.500h4v-4"/></svg></button><span class="tip" aria-hidden="true">Layar penuh <kbd>F</kbd></span></span>
+ <div id="list" inert></div>
+</nav>
+<div id="boot">Menyiapkan presentasi</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+/*APP*/
+</script>
+<script>setTimeout(()=>{const b=document.getElementById('boot');if(!b.classList.contains('done'))b.textContent='Model 3D gagal dimuat. Buka dengan Chrome atau Edge versi terbaru dan aktifkan akselerasi perangkat keras.'},9000)</script>
+</body></html>

@@ -1,0 +1,37 @@
+PRESENTASI RCS PESAWAT KOMERSIAL, KELOMPOK 1
+Sistem Radar, Navigasi, dan Remote Sensing, Universitas Telkom Jakarta
+
+CARA MEMBUKA
+1. Ekstrak seluruh isi ZIP.
+2. Klik dua kali index.html. Gunakan Chrome atau Edge versi terbaru.
+3. Tekan F untuk layar penuh. Tidak perlu internet.
+
+KENDALI
+Panah kiri/kanan atau spasi   pindah slide
+Panah atas/bawah              pindah temuan pada slide 8 sampai 11
+P                             putar atau jeda sapuan radar pada slide 8 sampai 11
+M                             daftar slide
+Seret dan gulir               putar dan perbesar model 3D
+Klik atau seret grafik        baca RCS pada sudut tertentu
+Klik nama di slide 2 atau 15   langsung ke hasil orang tersebut
+
+ISI 15 SLIDE
+1 Pembuka, 2 Tim, 3 Pendahuluan, 4 RCS dan jarak deteksi, 5 Pantulan dari
+badan pesawat, 6 Metode SBR+, 7 Objek simulasi, 8 Boeing 787 (Rafi),
+9 Boeing 777-300ER (Atilla), 10 Airbus A320neo (Aprilio), 11 Model AIRBUSIN
+(Aji), 12 Perbandingan model, 13 Arah dan jarak deteksi, 14 Kesimpulan,
+15 Penutup
+
+ASAL DATA
+Angka maksimum, median, rata-rata, dan rasio diambil dari laporan. Kurva per
+sudut dibaca ulang dari gambar grafik ANSYS, jadi nilai di satu sudut bisa
+sedikit berbeda dari data asli. Bentuk pesawat 3D dan siluet adalah ilustrasi,
+bukan berkas CAD. Jumlah sinar pada slide 6 dihitung untuk model ilustrasi itu,
+bukan keluaran HFSS.
+
+MENGUBAH ISI
+Teks slide ada di sumber/halaman.html dan sumber/a.js. Setelah mengubah,
+jalankan "npm install" lalu "npm run build" di folder sumber (perlu Node.js).
+
+LISENSI
+three.js (MIT), Instrument Sans dan Inter (SIL OFL 1.1)
